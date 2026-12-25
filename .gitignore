@@ -1,3 +1,10 @@
+node_modules/
+dist/
+app.db*
+*.tsbuildinfo
+.space-build*/
+audits/
+.harness/
+icon.webp
 config.json
 .token.local
-node_modules/
