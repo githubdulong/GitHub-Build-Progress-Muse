@@ -1,0 +1,8 @@
+{
+  "description": "A GitHub Actions build progress tracker showing live build steps, queue/build timing per attempt, and history for three repositories.",
+  "entry": "client/dist/index.html",
+  "name": "GitHub 构建进度",
+  "platformVersion": 33,
+  "runtime": "typescript",
+  "slug": "gou-jian-jin-du"
+}
