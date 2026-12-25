@@ -1,0 +1,139 @@
+/* 构建进度 — 样式照用户上传脱敏源码 client/style.css：浅色 + 自适应深色、手机窄屏优先 */
+@import "tailwindcss";
+@import "tailwindcss-safe-area";
+
+@theme {
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-lg: 18px;
+  --text-lg--line-height: 28px;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+}
+
+:root {
+  color-scheme: light dark;
+  --bg: #f5f5f7;
+  --card: #ffffff;
+  --text: #1d1d1f;
+  --muted: #6e6e73;
+  --line: #e5e5ea;
+  --green: #34c759;
+  --red: #ff3b30;
+  --orange: #ff9500;
+  --blue: #007aff;
+  --chip: #f0f0f3;
+  --surface: var(--card);
+  --dim: var(--muted);
+  --border: var(--line);
+  --accent: var(--blue);
+  --on-accent: #ffffff;
+  --radius: 18px;
+  --space-surface: var(--surface);
+  --space-surface-alt: var(--surface);
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #000000;
+    --card: #1c1c1e;
+    --text: #f5f5f7;
+    --muted: #98989f;
+    --line: #2c2c2e;
+    --chip: #2c2c2e;
+  }
+}
+
+@layer base {
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) {
+    min-height: 2rem;
+  }
+}
+
+/* 以下照源码 style.css，作用域限定在 .bp 内 */
+.bp {
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.45 -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  min-height: 100vh;
+}
+.bp main { max-width: 720px; margin: 0 auto; padding: 20px 16px 40px; }
+.bp header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.bp h1 { font-size: 24px; margin: 0; font-weight: 700; }
+.bp .refresh { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
+.bp .refresh select {
+  font-size: 12px; padding: 2px 4px; border: 1px solid var(--line);
+  border-radius: 8px; background: var(--card); color: var(--text);
+}
+.bp .refresh button {
+  font-size: 12px; padding: 3px 10px; border: 1px solid var(--line);
+  border-radius: 999px; background: var(--card); color: var(--text); cursor: pointer;
+}
+.bp .meta { color: var(--muted); font-size: 13px; margin: 8px 0 16px; }
+.bp .card {
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: 18px; padding: 18px; margin: 0 0 14px;
+}
+.bp .card h2 { font-size: 19px; margin: 0 0 2px; font-weight: 700; word-break: break-word; }
+.bp .ver { color: var(--muted); font-size: 14px; }
+.bp .status { display: inline-block; font-weight: 600; margin: 8px 0; }
+.bp .ok { color: var(--green); }
+.bp .bad { color: var(--red); }
+.bp .run { color: var(--orange); }
+.bp .wait { color: var(--muted); }
+.bp .sub { color: var(--muted); font-size: 14px; word-break: break-word; }
+.bp a { color: var(--blue); text-decoration: none; }
+.bp .dur { margin-top: 10px; font-size: 14px; }
+.bp .btnrow { display: flex; gap: 8px; margin-top: 14px; }
+.bp .btnrow button {
+  flex: 1; padding: 8px; border: 1px solid var(--line); border-radius: 12px;
+  background: var(--chip); color: var(--text); font-size: 14px; cursor: pointer;
+}
+.bp .steps { margin-top: 12px; border-top: 1px solid var(--line); }
+.bp .step {
+  display: flex; gap: 10px; padding: 9px 0;
+  border-bottom: 1px solid var(--line); align-items: baseline;
+}
+.bp .step:last-child { border-bottom: 0; }
+.bp .icon { width: 20px; text-align: center; flex: none; }
+.bp .spin {
+  display: inline-block; width: 14px; height: 14px;
+  border: 2px solid var(--line); border-top-color: var(--orange);
+  border-radius: 50%; animation: bp-spin 0.8s linear infinite; vertical-align: -2px;
+}
+@keyframes bp-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .bp .spin { animation-duration: 2.4s; }
+}
+.bp .sname { flex: 1; min-width: 0; word-break: break-word; }
+.bp .sname small { color: var(--muted); }
+.bp .stime { color: var(--muted); font-size: 13px; text-align: right; flex: none; }
+.bp .hist { margin-top: 12px; border-top: 1px solid var(--line); }
+.bp .hrow { padding: 10px 0; border-bottom: 1px solid var(--line); cursor: pointer; }
+.bp .hrow:last-child { border-bottom: 0; }
+.bp .token {
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: 18px; padding: 18px;
+}
+.bp .token input {
+  width: 100%; padding: 10px; border: 1px solid var(--line); border-radius: 12px;
+  background: var(--bg); color: var(--text); margin: 8px 0;
+}
+.bp .token button {
+  padding: 8px 18px; border: 0; border-radius: 12px;
+  background: var(--blue); color: #fff; cursor: pointer;
+}
+.bp .token button:disabled { opacity: 0.55; cursor: default; }
+.bp .err { color: var(--red); }
+.bp .hidden { display: none; }
+.bp .jobhead { font-weight: 600; font-size: 14px; padding: 10px 0 2px; word-break: break-word; }
+.bp .jobnote { padding: 6px 0 10px; }
