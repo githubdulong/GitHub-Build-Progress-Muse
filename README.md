@@ -1,3 +1,5 @@
+<p align="center"><img src="banner.jpg" alt="GitHub 构建进度" width="100%"></p>
+
 # GitHub 构建进度 — Muse Space 脱敏源码
 
 这是 Muse「GitHub 构建进度」Space 的脱敏源码，可按下方说明部署到自己的 Muse 或本地运行。
