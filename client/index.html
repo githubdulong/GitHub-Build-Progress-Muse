@@ -1,18 +1,44 @@
 <!doctype html>
 <html lang="zh-CN">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
-    <meta name="color-scheme" content="light dark" />
-    <!-- Empty inline icon: stops the browser fetching /favicon.ico, which
-         lives outside the space's routes and fails auth. -->
-    <link rel="icon" href="data:," />
-    <title>构建进度</title>
-    <script src="./src/main.tsx" type="module"></script>
-  </head>
-  <body>
-    <div
-      data-generated-space-root=""
-    ></div>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>项目构建进度</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <section class="overview">
+    <div class="overview-top">
+      <div>
+        <h1>项目构建进度</h1>
+        <p id="overview-sub" class="overview-sub">正在读取…</p>
+      </div>
+      <button id="refresh" class="refresh" type="button" aria-label="刷新">↻</button>
+    </div>
+    <div id="counts" class="counts"></div>
+    <div class="overview-foot">
+      <span id="updated"></span>
+      <label>自动刷新
+        <select id="interval">
+          <option value="0">关</option>
+          <option value="15">15 秒</option>
+          <option value="30">30 秒</option>
+          <option value="60">60 秒</option>
+        </select>
+      </label>
+    </div>
+  </section>
+
+  <nav class="tabs" role="tablist">
+    <button id="tab-github" role="tab" type="button">GitHub<span class="badge" hidden></span></button>
+    <button id="tab-codemagic" role="tab" type="button">Codemagic<span class="badge" hidden></span></button>
+    <span id="tab-thumb" class="tab-thumb"></span>
+  </nav>
+
+  <section id="panel"></section>
+  <section id="token-panel" class="token-panel"></section>
+</main>
+<script src="app.js"></script>
+</body>
 </html>

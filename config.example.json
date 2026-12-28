@@ -1,0 +1,1 @@
+{"env":{"CODEMAGIC_API_TOKEN":"可选：Codemagic API token。不填则部署后在页面底部填写。","GITHUB_TOKEN":"可选：GitHub 只读令牌（全部仓库、Actions 只读）。不填则部署后在页面底部填写。","PORT":"服务端口，默认 8787"},"note":"这里不要填真实令牌。令牌只通过页面填写存服务端，或用部署平台的密钥/环境变量注入。","port":8787}
