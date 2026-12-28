@@ -1,0 +1,8 @@
+{
+  "description": "Read-only build monitor auto-discovering all GitHub repositories and Codemagic apps, with active builds first, recent-8 status dots, steps and history.",
+  "entry": "client/dist/index.html",
+  "name": "项目构建进度",
+  "platformVersion": 33,
+  "runtime": "typescript",
+  "slug": "gou-jian-jin-du"
+}
